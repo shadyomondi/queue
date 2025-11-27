@@ -1,51 +1,83 @@
 /**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
+ * University Queue System Theme - Monochromatic & Grayscale Design
+ * Strict hierarchy of blacks, whites, and grays with subtle gradients
  */
 
 import { Platform } from 'react-native';
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+// Monochromatic grayscale palette
+const black = '#000000';
+const darkGray = '#1A1A1A';
+const mediumGray = '#333333';
+const gray = '#666666';
+const lightGray = '#999999';
+const veryLightGray = '#E5E5E5';
+const white = '#FFFFFF';
 
 export const Colors = {
   light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
+    primary: black, // Primary action color - pure black
+    primaryGradientStart: mediumGray, // For gradient buttons
+    primaryGradientEnd: black,
+    accent: mediumGray, // Accent for highlights
+    background: '#F8F8F8', // Soft gray background
+    card: white, // Pure white cards
+    cardBorder: veryLightGray, // Subtle card borders
+    text: black, // Primary text - black for hierarchy
+    textSecondary: gray, // Secondary text - medium gray
+    textTertiary: lightGray, // Tertiary text - light gray
+    tint: black,
+    icon: mediumGray,
+    iconSecondary: lightGray,
+    tabIconDefault: gray,
+    tabIconSelected: black,
+    input: white,
+    inputBorder: veryLightGray,
+    shadow: black,
+    overlay: 'rgba(0, 0, 0, 0.5)',
   },
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
+    primary: white, // Primary action color - pure white
+    primaryGradientStart: darkGray, // For gradient buttons
+    primaryGradientEnd: black,
+    accent: lightGray, // Accent for highlights
+    background: '#0A0A0A', // Deep black background
+    card: darkGray, // Dark gray cards
+    cardBorder: mediumGray, // Subtle card borders
+    text: white, // Primary text - white for hierarchy
+    textSecondary: lightGray, // Secondary text - light gray
+    textTertiary: gray, // Tertiary text - medium gray
+    tint: white,
+    icon: lightGray,
+    iconSecondary: gray,
+    tabIconDefault: lightGray,
+    tabIconSelected: white,
+    input: darkGray,
+    inputBorder: mediumGray,
+    shadow: black,
+    overlay: 'rgba(0, 0, 0, 0.7)',
   },
 };
 
 export const Fonts = Platform.select({
   ios: {
     /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
+    sans: 'Lexend-Regular',
+    display: 'Lexend-Bold',
     serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
     rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
     mono: 'ui-monospace',
   },
   default: {
-    sans: 'normal',
+    sans: 'Lexend-Regular',
+    display: 'Lexend-Bold',
     serif: 'serif',
     rounded: 'normal',
     mono: 'monospace',
   },
   web: {
-    sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+    sans: "'Lexend', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+    display: "'Lexend', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
     serif: "Georgia, 'Times New Roman', serif",
     rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
     mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
